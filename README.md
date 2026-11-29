@@ -1,4 +1,4 @@
-# Shelf — Read It Later
+# Shelf  Read It Later
 
 **A free, private, open-source home for everything you want to read later.**
 Pocket shut down in 2025. Shelf is a simple replacement that keeps your library **on your own device** — no account, no server, no tracking.
