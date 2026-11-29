@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Shelf</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon32.png" alt="" width="20" height="20" /> Shelf</div>
+    <button id="openLibrary" class="link">Open library →</button>
+  </header>
+
+  <main id="state-saving" class="state">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="muted">Saving…</p>
+  </main>
+
+  <main id="state-saved" class="state" hidden>
+    <p class="status"><span class="check" aria-hidden="true">✓</span> <span id="statusText">Saved to Shelf</span></p>
+    <h1 id="title" class="title"></h1>
+    <p id="note" class="muted small" hidden></p>
+    <label class="field">
+      <span class="label">Tags</span>
+      <div class="tags" id="tagBox">
+        <input id="tagInput" placeholder="Add tags, press Enter" list="tagSuggestions" autocomplete="off" />
+      </div>
+      <datalist id="tagSuggestions"></datalist>
+    </label>
+    <div class="actions">
+      <button id="readNow" class="primary">Read now</button>
+      <button id="favorite" class="ghost" aria-pressed="false" title="Favorite">☆</button>
+      <button id="remove" class="ghost danger" title="Remove from Shelf">Remove</button>
+    </div>
+  </main>
+
+  <main id="state-error" class="state" hidden>
+    <p class="status error">Couldn’t save this page</p>
+    <p id="errorText" class="muted small"></p>
+  </main>
+
+  <footer class="foot muted small">
+    <span>Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>
+    <span>Stored only on this device</span>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Shelf — Read It Later",
+  "short_name": "Shelf",
+  "version": "0.1.0",
+  "description": "Save articles to read later. Clean reader, highlights, offline, Pocket import. Free, private, everything stays on your device.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Save to Shelf",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "optional_host_permissions": ["<all_urls>"],
+  "commands": {
+    "save-page": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Save the current page to Shelf"
+    },
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+D" }
+    }
+  },
+  "options_page": "library.html"
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shelf</title>
+  <link rel="icon" href="icons/icon32.png" />
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/"><img src="icons/icon48.png" alt="" width="28" height="28" /><span>Shelf</span></a>
+      <nav class="nav" aria-label="Library">
+        <a href="#/" data-view="unread"><span>My List</span><span class="count" id="countUnread"></span></a>
+        <a href="#/favorites" data-view="favorites"><span>Favorites</span><span class="count" id="countFav"></span></a>
+        <a href="#/highlights" data-view="highlights"><span>Highlights</span><span class="count" id="countHl"></span></a>
+        <a href="#/archive" data-view="archive"><span>Archive</span><span class="count" id="countArchive"></span></a>
+      </nav>
+      <div class="nav-title">Tags</div>
+      <nav class="nav tags-nav" id="tagNav" aria-label="Tags"></nav>
+      <div class="sidebar-foot">
+        <a href="#/settings" data-view="settings">Import, export &amp; settings</a>
+        <p class="muted tiny">Everything is stored on this device. No account, no tracking.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- LIST VIEW -->
+      <section id="listView" class="view">
+        <div class="toolbar">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle sidebar">☰</button>
+          <h1 id="listTitle">My List</h1>
+          <div class="search">
+            <input id="search" type="search" placeholder="Search titles, text, tags…  ( / )" aria-label="Search" />
+          </div>
+          <select id="sort" aria-label="Sort">
+            <option value="new">Newest</option>
+            <option value="old">Oldest</option>
+            <option value="short">Shortest read</option>
+            <option value="long">Longest read</option>
+          </select>
+        </div>
+        <div id="welcome" class="welcome" hidden>
+          <h2>Welcome to Shelf 👋</h2>
+          <p>Save any article with the toolbar button, right-click → <em>Save page to Shelf</em>, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.</p>
+          <p>Coming from <strong>Pocket</strong>, <strong>Omnivore</strong> or <strong>Instapaper</strong>? <a href="#/settings">Import your export file →</a></p>
+          <button class="ghost" id="dismissWelcome">Got it</button>
+        </div>
+        <div id="cards" class="cards" aria-live="polite"></div>
+        <div id="empty" class="empty" hidden></div>
+      </section>
+
+      <!-- READER VIEW -->
+      <section id="readerView" class="view" hidden>
+        <div class="reader-bar" id="readerBar">
+          <a href="#/" class="icon-btn" id="backBtn" aria-label="Back to list">←</a>
+          <div class="reader-actions">
+            <button class="icon-btn" id="rListen" title="Listen (text to speech)">🔊</button>
+            <button class="icon-btn" id="rSummary" title="Summarize on-device" hidden>✨</button>
+            <button class="icon-btn" id="rFav" title="Favorite">☆</button>
+            <button class="icon-btn" id="rArchive" title="Archive">✓</button>
+            <button class="icon-btn" id="rTags" title="Edit tags">#</button>
+            <button class="icon-btn" id="rMd" title="Export as Markdown">⤓</button>
+            <button class="icon-btn" id="rDisplay" title="Display settings">Aa</button>
+            <button class="icon-btn" id="rDelete" title="Delete">🗑</button>
+          </div>
+          <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+        </div>
+        <div class="display-panel" id="displayPanel" hidden>
+          <div class="row"><span>Size</span>
+            <button class="ghost sm" data-size="-1">A−</button>
+            <button class="ghost sm" data-size="1">A+</button>
+          </div>
+          <div class="row"><span>Font</span>
+            <button class="ghost sm" data-font="serif">Serif</button>
+            <button class="ghost sm" data-font="sans">Sans</button>
+            <button class="ghost sm" data-font="dyslexic">Readable</button>
+          </div>
+          <div class="row"><span>Theme</span>
+            <button class="swatch light" data-theme="light" aria-label="Light"></button>
+            <button class="swatch sepia" data-theme="sepia" aria-label="Sepia"></button>
+            <button class="swatch dark" data-theme="dark" aria-label="Dark"></button>
+          </div>
+          <div class="row"><span>Width</span>
+            <button class="ghost sm" data-width="-1">Narrower</button>
+            <button class="ghost sm" data-width="1">Wider</button>
+          </div>
+        </div>
+        <article class="reader" id="reader">
+          <header class="reader-head">
+            <a id="rSite" class="site" target="_blank" rel="noopener noreferrer"></a>
+            <h1 id="rTitle"></h1>
+            <p class="meta" id="rMeta"></p>
+            <div class="reader-tags" id="rTagList"></div>
+          </header>
+          <aside id="rSummaryBox" class="summary" hidden>
+            <div class="summary-head">✨ Summary <span class="muted tiny">generated on your device</span></div>
+            <div id="rSummaryText"></div>
+          </aside>
+          <div id="rBody" class="reader-body"></div>
+          <footer class="reader-foot">
+            <button class="primary" id="rDone">Done — archive it</button>
+            <a id="rOriginal" class="ghost" target="_blank" rel="noopener noreferrer">View original</a>
+          </footer>
+        </article>
+        <button id="hlBtn" class="hl-btn" hidden>Highlight</button>
+      </section>
+
+      <!-- HIGHLIGHTS VIEW -->
+      <section id="highlightsView" class="view" hidden>
+        <div class="toolbar">
+          <button class="icon-btn menu-btn" aria-label="Toggle sidebar">☰</button>
+          <h1>Highlights</h1>
+          <button class="ghost" id="exportHl">Export highlights (.md)</button>
+        </div>
+        <div id="hlList" class="hl-list"></div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="settingsView" class="view" hidden>
+        <div class="toolbar">
+          <button class="icon-btn menu-btn" aria-label="Toggle sidebar">☰</button>
+          <h1>Import, export &amp; settings</h1>
+        </div>
+        <div class="settings">
+          <section class="panel">
+            <h2>Import</h2>
+            <p class="muted">Bring your saves from another app. Supported: <strong>Pocket</strong> (CSV or HTML export), <strong>Omnivore</strong> (JSON), <strong>Instapaper</strong> (CSV), browser bookmarks (HTML), and Shelf backups (JSON).</p>
+            <label class="file-drop" id="drop">
+              <input type="file" id="importFile" accept=".csv,.html,.htm,.json,.txt" multiple />
+              <span>Drop files here or <u>choose files</u></span>
+            </label>
+            <p id="importStatus" class="status-line" role="status"></p>
+            <div class="fetch-box" id="fetchBox" hidden>
+              <p><strong id="pendingCount">0</strong> saved links don’t have article text yet. Shelf can download them so you can read offline.</p>
+              <button class="primary" id="fetchAll">Download article text</button>
+              <p class="muted tiny">Chrome will ask permission to read those sites. Pages are fetched directly from your browser — nothing goes through a server.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Export</h2>
+            <p class="muted">Your data is yours. Export anytime.</p>
+            <div class="btn-row">
+              <button class="ghost" id="exportJson">Full backup (.json)</button>
+              <button class="ghost" id="exportMd">All articles (.md)</button>
+              <button class="ghost" id="exportHtml">Bookmarks (.html)</button>
+              <button class="ghost" id="exportCsv">Links (.csv)</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Preferences</h2>
+            <label class="check-row"><input type="checkbox" id="prefBadge" /> Show unread count on the toolbar icon</label>
+            <label class="check-row"><input type="checkbox" id="prefAutoArchive" /> Archive articles automatically when I finish reading</label>
+            <p class="muted tiny">Keyboard: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> saves the current page. Change it at <code>chrome://extensions/shortcuts</code>.</p>
+          </section>
+
+          <section class="panel danger-zone">
+            <h2>Danger zone</h2>
+            <button class="ghost danger" id="wipe">Delete everything</button>
+          </section>
+
+          <section class="panel">
+            <h2>About</h2>
+            <p class="muted">Shelf is free and open source. If it helps you, consider supporting development.</p>
+            <p class="tiny muted" id="version"></p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="tagDialog">
+    <form method="dialog">
+      <h3>Tags</h3>
+      <input id="tagDialogInput" placeholder="comma, separated, tags" />
+      <div class="btn-row end">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="ok" class="primary" id="tagDialogOk">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="extractor.js"></script>
+  <script type="module" src="library.js"></script>
+</body>
+</html>

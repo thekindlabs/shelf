@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" role="img" aria-label="The Kind Labs">
+  <g transform="translate(22 22) scale(0.5)">
+    <rect width="512" height="512" rx="120" fill="#EF6F57"/>
+    <circle cx="186" cy="214" r="30" fill="#FFF8F2"/>
+    <circle cx="326" cy="214" r="30" fill="#FFF8F2"/>
+    <path d="M160 300 Q256 400 352 300" fill="none" stroke="#FFF8F2" stroke-width="40" stroke-linecap="round"/>
+  </g>
+  <text x="330" y="182" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="112" fill="#1F2433" letter-spacing="-2"><tspan font-weight="400">the</tspan><tspan font-weight="700" dx="24">kind labs</tspan></text>
+</svg>
